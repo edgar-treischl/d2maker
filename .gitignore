@@ -1,0 +1,58 @@
+# === Node.js ===
+node_modules/
+mermaid_files/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Optional: keep your lockfile if you want reproducible builds
+# (uncomment one depending on your package manager)
+# !package-lock.json
+# !yarn.lock
+# !pnpm-lock.yaml
+
+# === Build output / compiled assets ===
+dist/
+build/
+public/build/
+.tmp/
+.temp/
+.cache/
+out/
+
+# === D2 (diagramming) ===
+# If your build script outputs images or compiled diagrams:
+*.d2.svg
+*.d2.png
+*.d2.pdf
+
+# Or ignore a generated diagrams directory:
+# diagrams/
+# d2-out/
+
+# === Mermaid (if using CLI to compile diagrams) ===
+*.mmd.svg
+*.mmd.png
+*.mmd.pdf
+
+# Mermaid Live Editor export cache
+.mermaid-cache/
+
+# === IDE / Editor ===
+.vscode/
+.vscode-test/
+.idea/
+*.swp
+*.swo
+
+# === OS files ===
+.DS_Store
+Thumbs.db
+
+# === Logs ===
+logs/
+*.log
+*.log.*

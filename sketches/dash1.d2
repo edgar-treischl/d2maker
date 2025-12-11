@@ -1,0 +1,39 @@
+direction: down
+pi: {
+label: "Projectphase"
+    style: {
+    font-color: black
+    fill: white
+    opacity: 0.5
+  }
+
+    onboarding: {
+    label: "Onboarding\nTeam 1"
+        style: {
+        font-color: black
+        fill: white
+    }
+}
+
+    pplan: {
+    label: "Projectplan ausarbeiten"
+        style: {
+        font-color: black
+        fill: white
+    }
+}
+
+    support: {
+    label: "Unterstützung sichern"
+        style: {
+        font-color: black
+        fill: white
+    }
+}
+
+
+  onboarding -> pplan: Text
+  pplan -> support
+
+}
+

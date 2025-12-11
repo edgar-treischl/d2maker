@@ -1,0 +1,9 @@
+{
+  "name": "D2Test",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "mermaid": "^11.12.1"
+  }
+}

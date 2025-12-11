@@ -1,0 +1,99 @@
+
+
+dashUI: {
+  Admin
+  Developer
+  User
+
+}
+
+
+dashBackend: {
+    Deployment
+    Metrics
+    API
+
+}
+
+Monitoring: {
+    style: {
+    font-color: red
+    fill: white
+    opacity: 0.5
+  }
+    Grafana
+    Prometheus
+
+
+}
+
+GitLab: {
+CI/CD.Built image
+
+}
+
+
+
+
+Container Registry: {
+App 
+
+
+}
+
+
+GitLab -> Container Registry: push image {
+  style: {
+    animated: true
+    font-size: 20
+  }
+}
+
+
+Container Registry -- dashBackend: pull image {
+  style: {
+    animated: true
+    font-size: 20
+  }
+}
+
+
+
+vault: vault
+
+db: Data {
+    PostgreSQL: PostGres
+    PostgreSQL.shape: cylinder
+    TimeScale: TimeScale
+    TimeScale.shape: cylinder
+    Redis
+
+
+}
+
+
+
+dashBackend.API <- db: GitHub Action Flow {
+  style: {
+    animated: true
+    font-size: 20
+  }
+}
+
+
+
+dashBackend -- vault: Secrets
+
+
+dashBackend.Metrics -> Monitoring
+
+
+
+
+dashUI -> dashBackend
+
+
+
+
+
+

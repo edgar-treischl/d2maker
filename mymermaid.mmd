@@ -1,0 +1,22 @@
+---
+title: Dash Deployment
+---
+
+
+flowchart TB
+	subgraph Local
+	id1[(Postgras)]-->A@{ shape: circle, label: "Start" }
+	B@{ shape: braces, label: "PostGresQL, 
+	PostGis, 
+	Redis" }
+	end
+	A@{ icon: "fa:user", form: "square", label: "Get Data", pos: "t", h: 60 }
+    A--> id2{Test}
+	id2 --> A
+	subgraph GitLab
+    id2 --> Build
+	Build --> Container
+	end
+	subgraph Backend
+	Container --> Staging
+	end
