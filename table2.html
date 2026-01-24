@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Improved CSV Table</title>
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+
+  .group-a { background-color: #e3f2fd; }
+  .group-b { background-color: #e8f5e9; }
+  .group-c { background-color: #fff8e1; }
+  .group-d { background-color: #fce4ec; }
+
+  .overall {
+    background-color: #424242;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<table id="myTable" class="display" style="width:100%">
+  <thead>
+    <tr>
+      <th colspan="9" class="overall">OVERALL HEADER</th>
+    </tr>
+    <tr>
+      <th>A</th>
+      <th>B1</th>
+      <th>B2</th>
+      <th>B3</th>
+      <th>B4</th>
+      <th>C1</th>
+      <th>C2</th>
+      <th>C3</th>
+      <th>D</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<!-- jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+<script>
+const csvData = `
+A,B1,B2,B3,B4,C1,C2,C3,D
+Value A1,Value B1,Value B2,Value B3,Value B4,Value C1,Value C2,Value C3,Value D1
+Value A2,Value B5,Value B6,Value B7,Value B8,Value C4,Value C5,Value C6,Value D2
+Value A3,Value B9,Value B10,Value B11,Value B12,Value C7,Value C8,Value C9,Value D3
+`;
+
+const rows = csvData.trim().split('\n').slice(1).map(r => r.split(','));
+
+const tbody = document.querySelector('#myTable tbody');
+
+rows.forEach(row => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="group-a">${row[0]}</td>
+    <td class="group-b">${row[1]}</td>
+    <td class="group-b">${row[2]}</td>
+    <td class="group-b">${row[3]}</td>
+    <td class="group-b">${row[4]}</td>
+    <td class="group-c">${row[5]}</td>
+    <td class="group-c">${row[6]}</td>
+    <td class="group-c">${row[7]}</td>
+    <td class="group-d">${row[8]}</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+$('#myTable').DataTable({
+  paging: true,
+  searching: true,
+  ordering: true,
+  pageLength: 5
+});
+</script>
+
+</body>
+</html>

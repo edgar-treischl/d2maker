@@ -1,0 +1,67 @@
+direction: down
+
+prep: {
+    label: "Projekt\ninitiierung"
+    style: {
+      font-color: black
+      fill: darkgreen
+      opacity: 0.8
+      stroke: "black"
+    }
+  }
+
+prep1: {
+    label: "Prep a Meal"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+onboarding: {
+    label: "Infrastruktur aufbauen"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+
+pplan: {
+    label: "Make A Plan"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+pplan2: {
+    label: "Make A Plan"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+pplan3: {
+    label: "Make A Plan"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+pplan4: {
+    label: "Make A Plan"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+  prep -- prep1
+  onboarding -- pplan
+  onboarding -> pplan2
+  onboarding -> pplan3
+  onboarding -> pplan4
+

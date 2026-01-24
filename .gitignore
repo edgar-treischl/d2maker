@@ -17,6 +17,7 @@ yarn.lock
 # === Build output / compiled assets ===
 dist/
 build/
+data/
 public/build/
 .tmp/
 .temp/

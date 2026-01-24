@@ -1,0 +1,85 @@
+direction: down
+
+
+Bla: {
+  label: "Another"
+  style: {
+    font-color: black
+    fill: darkgreen
+    opacity: 0.8
+    stroke: "black" 
+  }
+
+  Another2: {
+    label: "Onboarding Team 1"
+    style: {
+      font-color: black
+      fill: lightgreen
+      stroke: "black" 
+    }
+  }
+
+  Another3: {
+    label: "Onboarding Team 1"
+    style: {
+      font-color: black
+      fill: lightgreen
+      stroke: "black" 
+    }
+  }
+
+  Another2 -> Another3 {
+  style: {
+    stroke: "white"
+  }
+}
+}
+Projectphase: {
+  label: "Projectphase"
+  style: {
+    font-color: black
+    fill: white
+    opacity: 0.5
+  }
+
+  onboarding: {
+    label: "Onboarding Team 1"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+  pplan: {
+    label: "Projectplan\nausarbeiten"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+
+  onboarding2: {
+    label: "Onboarding Team 2"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+  pplan2: {
+    label: "Projectplan\nausarbeiten"
+    style: {
+      font-color: black
+      fill: white
+    }
+  }
+
+  onboarding -> pplan
+  pplan -> support
+  
+  onboarding2 -> pplan2
+  pplan2 -> support2
+
+}
+

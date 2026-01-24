@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vue CSV Table</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #333; padding: 10px; text-align: center; }
+
+  .group-a { background-color: #e3f2fd; }
+  .group-b { background-color: #e8f5e9; }
+  .group-c { background-color: #fff8e1; }
+  .group-d { background-color: #fce4ec; }
+  .overall { background-color: #424242; color: white; font-weight: bold; }
+
+  thead tr:first-child th { text-align: center; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <table>
+    <thead>
+      <tr>
+        <th colspan="9" class="overall">OVERALL HEADER</th>
+      </tr>
+      <tr>
+        <th>A</th>
+        <th>B1</th>
+        <th>B2</th>
+        <th>B3</th>
+        <th>B4</th>
+        <th>C1</th>
+        <th>C2</th>
+        <th>C3</th>
+        <th>D</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="(row, index) in tableData" :key="index">
+        <td class="group-a">{{ row[0] }}</td>
+        <td class="group-b">{{ row[1] }}</td>
+        <td class="group-b">{{ row[2] }}</td>
+        <td class="group-b">{{ row[3] }}</td>
+        <td class="group-b">{{ row[4] }}</td>
+        <td class="group-c">{{ row[5] }}</td>
+        <td class="group-c">{{ row[6] }}</td>
+        <td class="group-c">{{ row[7] }}</td>
+        <td class="group-d">{{ row[8] }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      csvData: `
+A,B1,B2,B3,B4,C1,C2,C3,D
+Value A1,Value B1,Value B2,Value B3,Value B4,Value C1,Value C2,Value C3,Value D1
+Value A2,Value B5,Value B6,Value B7,Value B8,Value C4,Value C5,Value C6,Value D2
+Value A3,Value B9,Value B10,Value B11,Value B12,Value C7,Value C8,Value C9,Value D3
+`
+    };
+  },
+  computed: {
+    tableData() {
+      // Parse CSV into array of rows
+      return this.csvData
+        .trim()
+        .split('\n')
+        .slice(1) // skip header
+        .map(line => line.split(','));
+    }
+  }
+}).mount('#app');
+</script>
+
+</body>
+</html>
