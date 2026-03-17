@@ -33,7 +33,7 @@ spanner_info <- list(
   list(label = "Projektinitiierung", columns = 1, color = "#ffb703"),           # blue
   list(label = "Infrastrukturaufbau", columns = 2:5, color = "#0098D4"), # dark orange
   list(label = "Dashboardentwicklung", columns = 6:8, color = "aquamarine1"),             # lime green
-  list(label = "Interation", columns = 9, color = "#fdf0d5")              # deep pink
+  list(label = "Iteration", columns = 9, color = "#fdf0d5")              # deep pink
 )
 
 # Create GT table
